@@ -13,6 +13,10 @@ var tier: int = 0
 
 func _ready() -> void:
 	expand_to(0)
+	plots[0].plant()
+	plots[1].plant()
+	plots[1].water()
+	plots[2].set_sapling(3)
 
 func expand_to(new_tier: int) -> void:
 	tier = clampi(new_tier, 0, FIELD_SIZES.size() - 1)
