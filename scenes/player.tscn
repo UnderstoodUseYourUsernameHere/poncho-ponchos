@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://khu6i1qtcmnv"]
+
+[ext_resource type="Script" uid="uid://scd61w48q8of" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://b25u0wx51re78" path="res://scripts/placeholder_sprite.gd" id="2_qhqgy"]
+
+[node name="Player" type="Node2D" unique_id=1549949579]
+script = ExtResource("1_g2els")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=68539436]
+offset = Vector2(0, -24)
+script = ExtResource("2_qhqgy")
+placeholder_color = Color(0.8784314, 0.5411765, 0.23529412, 1)
+placeholder_size = Vector2(40, 56)
+metadata/_custom_type_script = "uid://b25u0wx51re78"
+
+[node name="Cursor" type="Sprite2D" parent="." unique_id=624451693]
+script = ExtResource("2_qhqgy")
+placeholder_color = Color(1, 0.8901961, 0.3019608, 1)
+outline_only = true
+metadata/_custom_type_script = "uid://b25u0wx51re78"

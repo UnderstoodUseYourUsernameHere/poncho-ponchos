@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cv1ktruxjcuxg"]
+
+[ext_resource type="PackedScene" uid="uid://khu6i1qtcmnv" path="res://scenes/player.tscn" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://dy440g0au2wp1" path="res://scripts/grid_overlay.gd" id="2_sugp2"]
+
+[node name="Main" type="Node2D" unique_id=703372982]
+
+[node name="World" type="Node2D" parent="." unique_id=724696963]
+
+[node name="Ground" type="Node2D" parent="World" unique_id=188563974]
+
+[node name="Pawns" type="Node2D" parent="World" unique_id=1216385691]
+
+[node name="Player" parent="World/Pawns" unique_id=1549949579 instance=ExtResource("1_0wfyh")]
+
+[node name="GridOverlay" type="Node2D" parent="World" unique_id=2126180381]
+script = ExtResource("2_sugp2")

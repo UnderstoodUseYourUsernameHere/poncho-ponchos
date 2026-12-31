@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b6g66kmhnjre2"]
+
+[ext_resource type="Script" uid="uid://b25u0wx51re78" path="res://scripts/placeholder_sprite.gd" id="1_j2f50"]
+
+[node name="PlaceholderSprite2D" type="Sprite2D" unique_id=1636066012]
+script = ExtResource("1_j2f50")
+metadata/_custom_type_script = "uid://b25u0wx51re78"
