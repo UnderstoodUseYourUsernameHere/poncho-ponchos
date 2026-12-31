@@ -1,0 +1,38 @@
+class_name Farm
+extends Node2D
+
+const FIELD_SIZES: Array[Vector2i] = [
+	Vector2i(4, 3), Vector2i(6, 4), Vector2i(8, 5), Vector2i(10, 6), Vector2i(12, 7)
+]
+const FIELD_CENTER := Vector2i(10, 6)
+const PLOT_SCENE := preload("res://scenes/plot.tscn")
+
+var cells: Dictionary[Vector2i, Interactable] = {}
+var plots: Array[Plot] = []
+var tier: int = 0
+
+func _ready() -> void:
+	expand_to(0)
+
+func expand_to(new_tier: int) -> void:
+	tier = clampi(new_tier, 0, FIELD_SIZES.size() - 1)
+	var field: Vector2i = FIELD_SIZES[tier]
+	var origin: Vector2i = FIELD_CENTER - field / 2
+	for y in field.y:
+		for x in field.x:
+			var c := origin + Vector2i(x, y)
+			if cells.has(c):
+				continue
+			var plot: Plot = PLOT_SCENE.instantiate()
+			add_child(plot)
+			_register(plot, c)
+			plots.append(plot)
+
+func get_at(c: Vector2i) -> Interactable:
+	return cells.get(c)
+
+func _register(item: Interactable, c: Vector2i) -> void:
+	item.cell = c
+	item.position = Grid.cell_to_world(c)
+	cells[c] = item
+	

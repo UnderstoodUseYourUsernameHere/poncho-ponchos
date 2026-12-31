@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bfdtitdvqfvfj"]
+
+[ext_resource type="Script" uid="uid://b0m6tfweh0x3k" path="res://scripts/plot.gd" id="1_syd1t"]
+[ext_resource type="Script" uid="uid://b25u0wx51re78" path="res://scripts/placeholder_sprite.gd" id="2_cyvgl"]
+
+[node name="Plot" type="Node2D" unique_id=1081223424]
+script = ExtResource("1_syd1t")
+
+[node name="Soil" type="Sprite2D" parent="." unique_id=1501379906]
+script = ExtResource("2_cyvgl")
+placeholder_color = Color(0.5411765, 0.3529412, 0.2, 1)
+placeholder_size = Vector2(60, 60)
+metadata/_custom_type_script = "uid://b25u0wx51re78"
+
+[node name="Crop" type="Sprite2D" parent="." unique_id=1273482630]
+script = ExtResource("2_cyvgl")
+placeholder_color = Color(0.29803923, 0.6862745, 0.3137255, 1)
+placeholder_size = Vector2(24, 24)
+metadata/_custom_type_script = "uid://b25u0wx51re78"
