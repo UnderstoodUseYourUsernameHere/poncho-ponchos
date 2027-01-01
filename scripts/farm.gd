@@ -40,6 +40,16 @@ func expand_to(new_tier: int) -> void:
 func get_at(c: Vector2i) -> Interactable:
 	return cells.get(c)
 
+func sprout_saplings(count: int) -> void:
+	var empty: Array[Plot] = []
+	for plot in plots:
+		if plot.state == Plot.State.EMPTY:
+			empty.append(plot)
+	empty.shuffle()
+	count = mini(count, mini(empty.size(), plots.size() / 2))
+	for i in count:
+		empty[i].set_sapling(randi_range(1, 2))
+
 func _register(item: Interactable, c: Vector2i) -> void:
 	item.cell = c
 	item.position = Grid.cell_to_world(c)

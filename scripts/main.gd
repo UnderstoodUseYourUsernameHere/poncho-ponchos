@@ -8,3 +8,4 @@ extends Node2D
 func _ready() -> void:
 	player.farm = farm
 	hud.player = player
+	farm.sprout_saplings(3)
