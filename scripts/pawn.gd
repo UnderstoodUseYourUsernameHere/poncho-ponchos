@@ -63,6 +63,15 @@ func try_act(at: Vector2i) -> bool:
 	velocity = Vector2.ZERO
 	return true
 
+func new_year() -> void:
+	current_action = Act.Type.NONE
+	action_target = null
+	velocity = Vector2.ZERO
+	can_charges = can_cap
+	basket = 0
+	queue_redraw()
+	
+
 func _finish_action() -> void:
 	var action := current_action
 	current_action = Act.Type.NONE

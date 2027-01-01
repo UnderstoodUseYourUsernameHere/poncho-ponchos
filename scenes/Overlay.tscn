@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://ccyegdltn51ri"]
+
+[ext_resource type="Script" uid="uid://bsjh25fytb1u3" path="res://scripts/overlay.gd" id="1_7mkhq"]
+
+[node name="Overlay" type="CanvasLayer" unique_id=1254939398]
+process_mode = 3
+layer = 10
+script = ExtResource("1_7mkhq")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=2136672047]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=373739949]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Card" type="PanelContainer" parent="Center" unique_id=344382230]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Card" unique_id=1501315540]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Box" type="VBoxContainer" parent="Center/Card/Margin" unique_id=2015015235]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Card/Margin/Box" unique_id=1914963436]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Body" type="Label" parent="Center/Card/Margin/Box" unique_id=457075736]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Center/Card/Margin/Box" unique_id=1933618573]
+unique_name_in_owner = true
+layout_mode = 2

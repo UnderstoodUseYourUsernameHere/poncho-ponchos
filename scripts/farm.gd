@@ -50,6 +50,10 @@ func sprout_saplings(count: int) -> void:
 	for i in count:
 		empty[i].set_sapling(randi_range(1, 2))
 
+func winter_reset() -> void:
+	for plot in plots:
+		plot.clear()
+
 func _register(item: Interactable, c: Vector2i) -> void:
 	item.cell = c
 	item.position = Grid.cell_to_world(c)
