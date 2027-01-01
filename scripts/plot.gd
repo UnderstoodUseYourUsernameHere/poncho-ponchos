@@ -29,6 +29,33 @@ func _process(delta: float) -> void:
 	if _stage() != old_stage:
 		_refresh()
 
+func get_action(pawn: Pawn) -> Act.Type:
+	match state:
+		State.SAPLING:
+			return Act.Type.CHOP
+		State.EMPTY:
+			return Act.Type.PLANT if Game.seeds > 0 else Act.Type.NONE
+		State.PLANTED:
+			return Act.Type.WATER if pawn.can_charges > 0 else Act.Type.NONE
+		State.RIPE:
+			return Act.Type.HARVEST if pawn.basket + YIELD <= pawn.basket_cap else Act.Type.NONE
+	return Act.Type.NONE
+
+func perform(pawn: Pawn, action: Act.Type) -> void:
+	match action:
+		Act.Type.PLANT:
+			Game.seeds -= 1
+			plant()
+		Act.Type.WATER:
+			pawn.can_charges -= 1
+			water()
+		Act.Type.HARVEST:
+			pawn.basket += YIELD
+			clear()
+		Act.Type.CHOP:
+			chop()
+			
+
 func plant() -> void:
 	state = State.PLANTED
 	growth = 0.0

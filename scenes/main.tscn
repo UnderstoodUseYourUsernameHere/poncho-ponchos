@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://cv1ktruxjcuxg"]
 
 [ext_resource type="PackedScene" uid="uid://khu6i1qtcmnv" path="res://scenes/player.tscn" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://ccng55emp3v4y" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="Script" uid="uid://bbxqonuj8hjou" path="res://scripts/farm.gd" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://dy440g0au2wp1" path="res://scripts/grid_overlay.gd" id="2_sugp2"]
 
 [node name="Main" type="Node2D" unique_id=703372982]
+script = ExtResource("1_jyhfs")
 
 [node name="World" type="Node2D" parent="." unique_id=724696963]
 
