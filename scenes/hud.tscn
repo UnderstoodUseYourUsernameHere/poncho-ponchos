@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dg1a24irfg7e2"]
+
+[ext_resource type="Script" uid="uid://y7gwriu8b341" path="res://scripts/hud.gd" id="1_ahhtf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1280384056]
+script = ExtResource("1_ahhtf")
+
+[node name="Bar" type="Panel" parent="." unique_id=532833921]
+custom_minimum_size = Vector2(0, 40)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+
+[node name="Row" type="HBoxContainer" parent="Bar" unique_id=415111933]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 32
+
+[node name="Seeds" type="Label" parent="Bar/Row" unique_id=125100917]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Berries" type="Label" parent="Bar/Row" unique_id=372494033]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Basket" type="Label" parent="Bar/Row" unique_id=711210962]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Can" type="Label" parent="Bar/Row" unique_id=136865043]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Hint" type="Label" parent="Bar/Row" unique_id=880758952]
+unique_name_in_owner = true
+layout_mode = 2

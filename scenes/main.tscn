@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bbxqonuj8hjou" path="res://scripts/farm.gd" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://dy440g0au2wp1" path="res://scripts/grid_overlay.gd" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://eut0006pc34x" path="res://scenes/station.tscn" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://dg1a24irfg7e2" path="res://scenes/hud.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node2D" unique_id=703372982]
 script = ExtResource("1_jyhfs")
@@ -38,3 +39,5 @@ color = Color(0.5529412, 0.5529412, 0.6, 1)
 
 [node name="GridOverlay" type="Node2D" parent="World" unique_id=2126180381]
 script = ExtResource("2_sugp2")
+
+[node name="HUD" parent="." unique_id=1280384056 instance=ExtResource("6_tefeu")]
