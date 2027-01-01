@@ -10,8 +10,13 @@ const PLOT_SCENE := preload("res://scenes/plot.tscn")
 var cells: Dictionary[Vector2i, Interactable] = {}
 var plots: Array[Plot] = []
 var tier: int = 0
+var stations: Dictionary = {}
 
 func _ready() -> void:
+	for child in get_children():
+		if child is Station:
+			_register(child, Grid.world_to_cell(child.position))
+			stations[child.kind] = child
 	expand_to(0)
 	plots[0].plant()
 	plots[1].plant()

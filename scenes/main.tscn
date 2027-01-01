@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ccng55emp3v4y" path="res://scripts/main.gd" id="1_jyhfs"]
 [ext_resource type="Script" uid="uid://bbxqonuj8hjou" path="res://scripts/farm.gd" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://dy440g0au2wp1" path="res://scripts/grid_overlay.gd" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://eut0006pc34x" path="res://scenes/station.tscn" id="3_tbgi4"]
 
 [node name="Main" type="Node2D" unique_id=703372982]
 script = ExtResource("1_jyhfs")
@@ -14,6 +15,22 @@ script = ExtResource("1_jyhfs")
 
 [node name="Farm" type="Node2D" parent="World/Ground" unique_id=112344799]
 script = ExtResource("1_sugp2")
+
+[node name="Well" parent="World/Ground/Farm" unique_id=660924698 instance=ExtResource("3_tbgi4")]
+position = Vector2(160, 160)
+color = Color(0.43529412, 0.65882355, 0.7882353, 1)
+
+[node name="Crate" parent="World/Ground/Farm" unique_id=833232246 instance=ExtResource("3_tbgi4")]
+position = Vector2(1120, 160)
+kind = 1
+title = "Crate"
+color = Color(0.72156864, 0.5254902, 0.23137255, 1)
+
+[node name="Ratticus" parent="World/Ground/Farm" unique_id=777440917 instance=ExtResource("3_tbgi4")]
+position = Vector2(672, 96)
+kind = 2
+title = "Ratticus"
+color = Color(0.5529412, 0.5529412, 0.6, 1)
 
 [node name="Pawns" type="Node2D" parent="World" unique_id=1216385691]
 
