@@ -9,3 +9,9 @@ func _ready() -> void:
 	player.farm = farm
 	hud.player = player
 	farm.sprout_saplings(3)
+	player.action_done.connect(Game.record)
+	Game.year_ended.connect(_on_year_ended)
+	Game.start_year()
+
+func _on_year_ended() -> void:
+	print("Year %d done. Favorite job: %s" % [Game.year, Act.LABEL[Game.favorite_job()]])
