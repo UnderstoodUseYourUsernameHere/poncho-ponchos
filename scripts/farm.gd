@@ -11,6 +11,7 @@ var cells: Dictionary[Vector2i, Interactable] = {}
 var plots: Array[Plot] = []
 var tier: int = 0
 var stations: Dictionary = {}
+var claims: Dictionary[Vector2i, Pawn] = {}
 
 func _ready() -> void:
 	for child in get_children():
@@ -40,6 +41,26 @@ func expand_to(new_tier: int) -> void:
 func get_at(c: Vector2i) -> Interactable:
 	return cells.get(c)
 
+func claim(c: Vector2i, pawn: Pawn) -> void:
+	claims[c] = pawn
+
+func release(pawn: Pawn) -> void:
+	for c in claims.keys():
+		if claims[c] == pawn:
+			claims.erase(c)
+
+func nearest_plot(state: Plot.State, pawn: Pawn) -> Plot:
+	var best: Plot = null
+	var best_dist := INF
+	for plot in plots:
+		if plot.state != state or claims.get(plot.cell, pawn) != pawn:
+			continue
+		var dist := pawn.position.distance_squared_to(plot.position)
+		if dist < best_dist:
+			best = plot
+			best_dist = dist
+	return best
+
 func sprout_saplings(count: int) -> void:
 	var empty: Array[Plot] = []
 	for plot in plots:
@@ -53,6 +74,7 @@ func sprout_saplings(count: int) -> void:
 func winter_reset() -> void:
 	for plot in plots:
 		plot.clear()
+		claims.clear()
 
 func _register(item: Interactable, c: Vector2i) -> void:
 	item.cell = c

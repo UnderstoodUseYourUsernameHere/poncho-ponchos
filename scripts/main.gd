@@ -7,6 +7,7 @@ extends Node2D
 @onready var overlay: Overlay = $Overlay
 
 const MIN_SEEDS := 8
+const HELPER_SCENE := preload("res://scenes/helper.tscn")
 const GATE_CELL := Vector2i(10, 10)
 const JOB_TITLES := {
 	Act.Type.NONE: "THE DREAMER",
@@ -22,6 +23,7 @@ func _ready() -> void:
 	farm.sprout_saplings(3)
 	player.action_done.connect(Game.record)
 	Game.year_ended.connect(_on_year_ended)
+	spawn_helper(Act.Type.NONE, Vector2(300, 400), 1)
 	_send_to_gate()
 	get_tree().paused = true
 	await overlay.show_card(
@@ -58,3 +60,11 @@ func _begin_year() -> void:
 func _send_to_gate() -> void:
 	player.position = Grid.cell_to_world(GATE_CELL)
 	player.facing = Vector2i.UP
+
+func spawn_helper(job: Act.Type, at: Vector2, born: int) -> void:
+	var helper: Helper = HELPER_SCENE.instantiate()
+	helper.job = job
+	helper.born_year = born
+	helper.farm = farm
+	helper.position = at
+	pawns.add_child(helper)

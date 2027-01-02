@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b4bhdnc6xmeg3"]
+
+[ext_resource type="Script" uid="uid://y0hkeyfxx7t" path="res://scripts/helper.gd" id="1_7xuo2"]
+[ext_resource type="Script" uid="uid://b25u0wx51re78" path="res://scripts/placeholder_sprite.gd" id="1_463n5"]
+[ext_resource type="FontFile" uid="uid://dpa0uotuu8ok1" path="res://assets/fonts/ATP-Pleasurize.woff2" id="2_fmpev"]
+
+[node name="Helper" type="Node2D" unique_id=996805651]
+script = ExtResource("1_7xuo2")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=824848207]
+offset = Vector2(0, -24)
+script = ExtResource("1_463n5")
+placeholder_color = Color(0.7882353, 0.627451, 0.54901963, 1)
+placeholder_size = Vector2(40, 56)
+metadata/_custom_type_script = "uid://b25u0wx51re78"
+
+[node name="Tag" type="Label" parent="." unique_id=2035621234]
+offset_left = -60.0
+offset_top = -80.0
+offset_right = 60.0
+offset_bottom = -57.0
+theme_override_fonts/font = ExtResource("2_fmpev")
+horizontal_alignment = 1
+vertical_alignment = 1
