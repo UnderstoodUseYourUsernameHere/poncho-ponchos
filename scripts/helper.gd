@@ -61,6 +61,21 @@ func _choose_goal() -> void:
 		farm.claim(_goal.cell, self)
 
 func _find_goal() -> Interactable:
+	match job:
+		Act.Type.WATER:
+			var well: Station = farm.stations[Station.Kind.WELL]
+			if can_charges == 0:
+				return well
+			var dry := farm.nearest_plot(Plot.State.PLANTED, self)
+			if dry:
+				return dry
+			return well if can_charges < can_cap else null
+		Act.Type.HARVEST:
+			if basket + Plot.YIELD <= basket_cap:
+				var ripe := farm.nearest_plot(Plot.State.RIPE, self)
+				if ripe:
+					return ripe
+			return farm.stations[Station.Kind.CRATE] if basket > 0 else null
 	return null
 
 func _wander(delta: float) -> void:
