@@ -7,6 +7,7 @@ extends Node2D
 @onready var overlay: Overlay = $Overlay
 
 const MIN_SEEDS := 8
+const GATE_CELL := Vector2i(10, 10)
 const JOB_TITLES := {
 	Act.Type.NONE: "THE DREAMER",
 	Act.Type.HARVEST: "THE HARVESTER",
@@ -21,7 +22,13 @@ func _ready() -> void:
 	farm.sprout_saplings(3)
 	player.action_done.connect(Game.record)
 	Game.year_ended.connect(_on_year_ended)
-	Game.start_year()
+	_send_to_gate()
+	get_tree().paused = true
+	await overlay.show_card(
+		"Poncho & Ponchos",
+		"\"HEY PONCHO!!!! STOP DAYDREAMING! I HAVE NEW SEEDS FOR YOU!\"\n\nWASD to move, E or Space to work.\nWhatever you do most, next years helper will do!",
+		"Start Year 1")
+	_begin_year()
 
 func _on_year_ended() -> void:
 	get_tree().paused = true
@@ -33,8 +40,7 @@ func _on_year_ended() -> void:
 	]
 	await overlay.show_card("Happy New Year!", body, "Start Year %d" % (Game.year + 1))
 	_winter()
-	get_tree().paused = false
-	Game.start_year()
+	_begin_year()
 
 func _winter() -> void:
 	Game.year += 1
@@ -43,3 +49,12 @@ func _winter() -> void:
 		pawn.new_year()
 	farm.winter_reset()
 	farm.sprout_saplings(2 + Game.year)
+	_send_to_gate()
+
+func _begin_year() -> void:
+	get_tree().paused = false
+	Game.start_year()
+
+func _send_to_gate() -> void:
+	player.position = Grid.cell_to_world(GATE_CELL)
+	player.facing = Vector2i.UP
