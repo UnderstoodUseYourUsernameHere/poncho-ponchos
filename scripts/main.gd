@@ -26,6 +26,8 @@ func _ready() -> void:
 	spawn_helper(Act.Type.NONE, Vector2(300, 400), 1)
 	spawn_helper(Act.Type.WATER, Vector2(300, 400), 1)
 	spawn_helper(Act.Type.HARVEST, Vector2(600, 600), 1)
+	spawn_helper(Act.Type.PLANT, Vector2(473, 234), 1)
+	spawn_helper(Act.Type.CHOP, Vector2(237, 222), 1)
 	_send_to_gate()
 	get_tree().paused = true
 	await overlay.show_card(

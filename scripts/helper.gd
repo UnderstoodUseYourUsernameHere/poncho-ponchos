@@ -76,6 +76,10 @@ func _find_goal() -> Interactable:
 				if ripe:
 					return ripe
 			return farm.stations[Station.Kind.CRATE] if basket > 0 else null
+		Act.Type.PLANT:
+			return farm.nearest_plot(Plot.State.EMPTY, self) if Game.seeds > 0 else null
+		Act.Type.CHOP:
+			return farm.nearest_plot(Plot.State.SAPLING, self)
 	return null
 
 func _wander(delta: float) -> void:
