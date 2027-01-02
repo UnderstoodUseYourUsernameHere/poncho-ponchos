@@ -23,11 +23,6 @@ func _ready() -> void:
 	farm.sprout_saplings(3)
 	player.action_done.connect(Game.record)
 	Game.year_ended.connect(_on_year_ended)
-	spawn_helper(Act.Type.NONE, Vector2(300, 400), 1)
-	spawn_helper(Act.Type.WATER, Vector2(300, 400), 1)
-	spawn_helper(Act.Type.HARVEST, Vector2(600, 600), 1)
-	spawn_helper(Act.Type.PLANT, Vector2(473, 234), 1)
-	spawn_helper(Act.Type.CHOP, Vector2(237, 222), 1)
 	_send_to_gate()
 	get_tree().paused = true
 	await overlay.show_card(
@@ -45,6 +40,7 @@ func _on_year_ended() -> void:
 		Game.year, JOB_TITLES[job],
 	]
 	await overlay.show_card("Happy New Year!", body, "Start Year %d" % (Game.year + 1))
+	spawn_helper(job, player.position, Game.year)
 	_winter()
 	_begin_year()
 
@@ -72,3 +68,4 @@ func spawn_helper(job: Act.Type, at: Vector2, born: int) -> void:
 	helper.farm = farm
 	helper.position = at
 	pawns.add_child(helper)
+	helper.inherit(player)

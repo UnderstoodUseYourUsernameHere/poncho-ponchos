@@ -1,8 +1,20 @@
 class_name Helper
 extends Pawn
 
+@onready var sprite: PlaceholderSprite2D = $Sprite
+@onready var tag: Label = $Tag
+
 const REACH := 48.0
-const RETHINK_TIME := 0.4
+const RETHINK_TIME := 0.6
+const SPEED_FACTOR := 0.7
+const WORK_TIME_FACTOR = 1.5
+const LOOKS := {
+	Act.Type.NONE: ["Dreamer", Color("c9a0dc")],
+	Act.Type.HARVEST: ["Harvester", Color("e0575b")],
+	Act.Type.WATER: ["Waterer", Color("4aa3df")],
+	Act.Type.PLANT: ["Planter", Color("e8d44d")],
+	Act.Type.CHOP: ["Chopper", Color("7d5a3c")]
+}
 
 var job: Act.Type = Act.Type.NONE
 var born_year: int = 1
@@ -15,6 +27,18 @@ var _wander_wait: float = 0.5
 
 func _ready() -> void:
 	_wander_to = position
+	var look: Array = LOOKS[job]
+	sprite.placeholder_color = look[1]
+	if sprite.texture != null:
+		sprite.self_modulate = look[1].lightened(0.5)
+	tag.text = "Y%d %s" % [born_year, look[0]]
+
+func inherit(source: Pawn) -> void:
+	move_speed = source.move_speed * SPEED_FACTOR
+	work_time_mult = source.work_time_mult * WORK_TIME_FACTOR
+	can_cap = source.can_cap
+	can_charges = source.can_cap
+	basket_cap = source.basket_cap
 
 func _physics_process(delta: float) -> void:
 	if farm != null and not is_busy():

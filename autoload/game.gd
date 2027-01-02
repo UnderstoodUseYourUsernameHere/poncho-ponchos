@@ -2,7 +2,7 @@ extends Node
 
 signal year_ended
 
-const YEAR_LENGTH := 10.0
+const YEAR_LENGTH := 90.0
 const JOBS: Array = [Act.Type.HARVEST, Act.Type.WATER, Act.Type.PLANT, Act.Type.CHOP]
 
 var year: int = 1
